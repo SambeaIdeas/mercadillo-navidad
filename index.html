@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2a1d">
+<meta name="description" content="Mercadillo solidario de Navidad de 3º ESO del Liceo Hispano. Adornos de árbol, posavasos y arbolitos hechos a mano.">
+<title>Mercadillo Solidario de Navidad · 3º ESO</title>
+
+<style>
+  /* ================================================================
+     Carta del mercadillo · archivo único, sin descargas externas.
+     Funciona sin conexión y en cualquier móvil.
+     ---------------------------------------------------------------
+     PARA CAMBIAR PRECIOS: busca los bloques <article class="producto">
+     ================================================================ */
+
+  :root{
+    --verde:#0f2a1d;
+    --crema:#f6efe2;
+    --crema-suave:#e7dcc6;
+    --oro:#d4af37;
+    --rojo:#a33327;
+    --tenue:rgba(246,239,226,.65);
+    --linea:rgba(246,239,226,.14);
+
+    --serif:Georgia,'Times New Roman','Noto Serif','Droid Serif',serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  html{
+    -webkit-text-size-adjust:100%;
+    text-size-adjust:100%;
+  }
+
+  body{
+    background:#0f2a1d;
+    background-image:
+      radial-gradient(circle at 15% -5%, rgba(212,175,55,.13), transparent 55%),
+      radial-gradient(circle at 90% 100%, rgba(163,51,39,.16), transparent 50%);
+    background-attachment:fixed;
+    color:var(--crema);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.55;
+    overflow-wrap:break-word;
+    padding-bottom:calc(2rem + env(safe-area-inset-bottom));
+  }
+
+  .carta{
+    max-width:600px;
+    margin:0 auto;
+    padding:1.5rem max(1.1rem, env(safe-area-inset-left)) 0
+                   max(1.1rem, env(safe-area-inset-right));
+  }
+
+  /* ---------------- Cabecera ---------------- */
+  header{
+    text-align:center;
+    padding:1.7rem 1rem 2rem;
+    border:1px solid rgba(212,175,55,.38);
+    background:rgba(10,30,20,.45);
+    position:relative;
+  }
+  header::before{
+    content:"";
+    position:absolute;
+    inset:5px;
+    border:1px solid rgba(212,175,55,.16);
+    pointer-events:none;
+  }
+
+  .adorno{
+    color:var(--oro);
+    letter-spacing:.5em;
+    font-size:.95rem;
+    margin-bottom:.9rem;
+    padding-left:.5em;
+  }
+
+  .colegio{
+    font-size:.67rem;
+    letter-spacing:.26em;
+    text-transform:uppercase;
+    color:var(--tenue);
+    margin-bottom:.55rem;
+  }
+
+  h1{
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:clamp(1.95rem, 8.5vw, 2.7rem);
+    line-height:1.08;
+  }
+  h1 .sub{
+    display:block;
+    font-style:italic;
+    font-weight:400;
+    font-size:.5em;
+    color:var(--oro);
+    margin-top:.45rem;
+  }
+
+  .clase{
+    display:inline-block;
+    margin-top:1.05rem;
+    background:var(--oro);
+    color:#14301f;
+    font-size:.68rem;
+    font-weight:700;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    padding:.42rem .85rem;
+  }
+
+  /* ---------------- Reclamo principal ---------------- */
+  .reclamo{
+    text-align:center;
+    padding:2.4rem .4rem 2.2rem;
+  }
+  .reclamo p{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:clamp(1.3rem, 5.8vw, 1.65rem);
+    line-height:1.4;
+    color:var(--crema-suave);
+  }
+  .reclamo .remate{
+    display:block;
+    font-style:normal;
+    font-size:.78em;
+    color:var(--oro);
+    margin-top:.7rem;
+  }
+
+  /* ---------------- Argumentos de venta ---------------- */
+  .argumentos{
+    display:grid;
+    gap:.8rem;
+    margin-bottom:2.6rem;
+  }
+  .argumento{
+    border:1px solid rgba(212,175,55,.25);
+    background:rgba(22,53,35,.5);
+    padding:1.05rem 1.1rem;
+  }
+  .argumento h3{
+    font-family:var(--serif);
+    font-size:1.12rem;
+    font-weight:700;
+    color:var(--oro);
+    margin-bottom:.3rem;
+    line-height:1.25;
+  }
+  .argumento p{
+    font-size:.88rem;
+    line-height:1.55;
+    color:var(--tenue);
+  }
+
+  /* ---------------- Separador de sección ---------------- */
+  .separador{
+    display:flex;
+    align-items:center;
+    gap:.8rem;
+    margin-bottom:1.6rem;
+  }
+  .separador::before,
+  .separador::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:rgba(212,175,55,.45);
+  }
+  .separador span{
+    font-size:.7rem;
+    letter-spacing:.26em;
+    text-transform:uppercase;
+    color:var(--oro);
+    white-space:nowrap;
+  }
+
+  /* ---------------- Productos ---------------- */
+  .producto{
+    padding:1.5rem 0;
+    border-bottom:1px solid var(--linea);
+  }
+  .producto:last-of-type{border-bottom:none}
+
+  .fila{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:baseline;
+    column-gap:.8rem;
+  }
+
+  .producto h2{
+    font-family:var(--serif);
+    font-size:1.5rem;
+    font-weight:700;
+    line-height:1.2;
+  }
+
+  .precio{
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:1.65rem;
+    color:var(--oro);
+    white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+
+  .producto .texto{
+    margin-top:.55rem;
+    font-size:.95rem;
+    line-height:1.6;
+    color:var(--crema-suave);
+  }
+
+  .gancho{
+    display:block;
+    margin-top:.6rem;
+    font-size:.83rem;
+    color:var(--oro);
+    font-weight:600;
+    letter-spacing:.02em;
+  }
+
+  /* ---------------- Cierre ---------------- */
+  .cierre{
+    margin-top:2.6rem;
+    border:1px solid rgba(212,175,55,.38);
+    background:rgba(22,53,35,.6);
+    padding:1.5rem 1.2rem;
+    text-align:center;
+  }
+  .cierre p{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:1.18rem;
+    line-height:1.45;
+    color:var(--crema-suave);
+  }
+  .cierre .envoltorio{
+    display:block;
+    margin-top:.8rem;
+    font-family:var(--sans);
+    font-style:normal;
+    font-size:.8rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--oro);
+    font-weight:700;
+  }
+
+  /* ---------------- Pie ---------------- */
+  footer{
+    margin-top:2.6rem;
+    padding-top:1.5rem;
+    border-top:1px solid rgba(212,175,55,.28);
+    text-align:center;
+  }
+  .firma{
+    font-size:.68rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:rgba(246,239,226,.5);
+    line-height:1.8;
+  }
+
+  /* ---------------- Pantallas grandes ---------------- */
+  @media (min-width:600px){
+    body{font-size:18px}
+    .carta{padding-top:2.2rem}
+    .argumentos{grid-template-columns:repeat(3,1fr)}
+    .argumento{padding:1.2rem 1rem}
+  }
+
+  /* ---------------- Móviles muy estrechos ---------------- */
+  @media (max-width:340px){
+    body{font-size:16px}
+    .carta{padding-left:.9rem;padding-right:.9rem}
+    .producto h2{font-size:1.32rem}
+    .precio{font-size:1.45rem}
+  }
+
+  /* ---------------- Impresión ---------------- */
+  @media print{
+    body{background:#fff;color:#000;font-size:11pt}
+    header,.argumento,.cierre{background:none;border-color:#999}
+    .precio,.separador span,h1 .sub,.argumento h3,.gancho,
+    .reclamo .remate,.cierre .envoltorio{color:#8a6d12}
+    .reclamo p,.producto .texto,.cierre p{color:#222}
+    .argumento p,.firma{color:#444}
+    .producto{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<div class="carta">
+
+  <header>
+    <div class="adorno">❄ ✦ ❄</div>
+    <p class="colegio">Liceo Hispano</p>
+    <h1>Mercadillo Solidario
+      <span class="sub">Decoración de Navidad</span>
+    </h1>
+    <span class="clase">Hecho por 3º de ESO</span>
+  </header>
+
+  <!-- ============ RECLAMO ============ -->
+  <div class="reclamo">
+    <p>Este año tu casa huele a Navidad gracias&nbsp;a&nbsp;una clase entera.
+      <span class="remate">Tres cosas. Hechas a mano. Desde 1&nbsp;€.</span>
+    </p>
+  </div>
+
+  <!-- ============ ARGUMENTOS ============ -->
+  <div class="argumentos">
+    <div class="argumento">
+      <h3>Hecho en clase</h3>
+      <p>Cortado, cosido y pintado por nosotros entre examen y examen. Aquí no hay fábrica que valga.</p>
+    </div>
+
+    <div class="argumento">
+      <h3>No hay dos iguales</h3>
+      <p>Al estar hechos a mano, cada pieza tiene su pequeña imperfección. Justo eso es lo que la hace tuya.</p>
+    </div>
+
+    <div class="argumento">
+      <h3>Todo va a la causa</h3>
+      <p>Lo que pagas cubre el material y poco más. El resto se queda donde tiene que quedarse.</p>
+    </div>
+  </div>
+
+  <!-- ============ PRECIOS ============ -->
+  <div class="separador"><span>Nuestros precios</span></div>
+
+  <article class="producto">
+    <div class="fila">
+      <h2>Adornos de árbol</h2>
+      <span class="precio">1,00 €</span>
+    </div>
+    <p class="texto">Bolas, estrellas, copos de nieve y renos, en fieltro, madera y lana. Elige el que más te guste de la caja.</p>
+    <span class="gancho">A este precio no hace falta elegir solo uno.</span>
+  </article>
+
+  <article class="producto">
+    <div class="fila">
+      <h2>Posavasos</h2>
+      <span class="precio">1,50 €</span>
+    </div>
+    <p class="texto">De corcho y de fieltro, con motivos navideños. Aguantan el chocolate caliente, el café de la sobremesa y lo que caiga en Nochevieja.</p>
+    <span class="gancho">Quedan de muerte en una mesa puesta.</span>
+  </article>
+
+  <article class="producto">
+    <div class="fila">
+      <h2>Árboles</h2>
+      <span class="precio">3,00 €</span>
+    </div>
+    <p class="texto">Arbolitos de madera y fieltro para la mesa, la estantería o la mesilla de noche. Ni se riegan, ni pierden las hojas, ni ocupan medio salón.</p>
+    <span class="gancho">Para quien no tiene sitio para uno grande.</span>
+  </article>
+
+  <!-- ============ CIERRE ============ -->
+  <div class="cierre">
+    <p>Si te llevas los tres, tu casa ya está lista para Nochebuena.
+      <span class="envoltorio">Te lo envolvemos aquí mismo, gratis</span>
+    </p>
+  </div>
+
+  <footer>
+    <p class="firma">Web creada por Lucas Sanchis Fernández</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
