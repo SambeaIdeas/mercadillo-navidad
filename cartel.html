@@ -13,6 +13,9 @@
        · Tamaño: A4   · Márgenes: ninguno
        · Marcar "Gráficos de fondo" / "Background graphics"
      Para imprimir dos por hoja, elige "2 páginas por hoja" (queda A5).
+     ----------------------------------------------------------------
+     SIN PRECIOS A PROPÓSITO: los precios están solo en la web, para
+     que la gente tenga que escanear el QR.
      ================================================================ */
 
   :root{
@@ -72,20 +75,37 @@
     flex-direction:column;
     align-items:center;
     text-align:center;
-    padding:7mm 6mm;
+    padding:4mm 6mm;
+  }
+
+  /* ================================================================
+     TRADUCCIÓN AL INGLÉS · pequeña y atenuada, debajo del español
+     ================================================================ */
+  .en{
+    display:block;
+    font-family:var(--sans);
+    font-style:italic;
+    font-weight:400;
+    font-size:.62em;
+    line-height:1.3;
+    letter-spacing:normal;
+    text-transform:none;
+    color:inherit;
+    opacity:.68;
+    margin-top:.3em;
   }
 
   /* ---------- Cabecera ---------- */
   .adorno{
     color:var(--oro);
-    font-size:7mm;
-    letter-spacing:5mm;
+    font-size:6mm;
+    letter-spacing:4.5mm;
     padding-left:5mm;
     line-height:1;
   }
 
   .colegio{
-    margin-top:5mm;
+    margin-top:3.5mm;
     font-size:3.4mm;
     letter-spacing:2.4mm;
     text-transform:uppercase;
@@ -96,26 +116,28 @@
   h1{
     margin-top:3mm;
     font-family:var(--serif);
-    font-size:17mm;
+    font-size:14.5mm;
     line-height:1.02;
     font-weight:700;
     color:var(--verde);
     letter-spacing:-.3mm;
   }
+  h1 .en{font-size:.26em;margin-top:.5em}
 
   .subtitulo{
-    margin-top:2.5mm;
+    margin-top:3mm;
     font-family:var(--serif);
     font-style:italic;
-    font-size:7.6mm;
+    font-size:7.2mm;
     color:var(--oro);
   }
+  .subtitulo .en{font-size:.55em;margin-top:.2em}
 
   .regla{
     width:52mm;
     height:.5mm;
     background:var(--oro);
-    margin:6mm 0;
+    margin:4mm 0;
   }
 
   /* ---------- Llamada + QR ---------- */
@@ -126,18 +148,19 @@
     font-weight:700;
     color:var(--verde);
   }
-  .llamada span{color:var(--rojo)}
+  .llamada .destacado{color:var(--rojo)}
+  .llamada .en{font-size:.68em;letter-spacing:.3mm;margin-top:.45em}
 
   .marco-qr{
-    margin-top:5mm;
-    padding:5mm;
+    margin-top:4mm;
+    padding:4mm;
     background:#fff;
     border:.8mm solid var(--verde);
   }
   .marco-qr svg{
     display:block;
-    width:72mm;
-    height:72mm;
+    width:63mm;
+    height:63mm;
   }
 
   .url{
@@ -148,69 +171,61 @@
     word-break:break-all;
   }
 
-  /* ---------- Precios ---------- */
-  .precios{
+  /* ---------- Qué vendemos (sin precios, a propósito) ---------- */
+  .vendemos{
     margin-top:auto;
     width:100%;
     border-top:.4mm solid rgba(36,59,46,.25);
     border-bottom:.4mm solid rgba(36,59,46,.25);
-    padding:5mm 0 5.5mm;
+    padding:4mm 0 4.5mm;
   }
-  .precios .rotulo{
+  .vendemos .rotulo{
     font-size:3.2mm;
     letter-spacing:2.2mm;
     text-transform:uppercase;
     color:var(--verde-claro);
     padding-left:2.2mm;
-    margin-bottom:4mm;
+    margin-bottom:3.5mm;
   }
-  .precios ul{
+  .vendemos .rotulo .en{font-size:.82em;letter-spacing:1.6mm;margin-top:.4em}
+
+  .vendemos ul{
     list-style:none;
     display:flex;
     justify-content:space-between;
+    align-items:flex-start;
     gap:4mm;
   }
-  .precios li{
+  .vendemos li{
     flex:1;
-    display:flex;
-    flex-direction:column;
-    justify-content:flex-start;
-  }
-  .precios .que{
     font-family:var(--serif);
-    font-size:5.2mm;
+    font-size:5.4mm;
     font-weight:700;
     color:var(--verde);
     line-height:1.15;
-    display:block;
   }
-  .precios .cuanto{
-    display:block;
-    margin-top:auto;
-    padding-top:1.8mm;
-    font-family:var(--serif);
-    font-size:7.4mm;
-    font-weight:700;
-    color:var(--oro);
-  }
+  .vendemos li .en{font-size:.52em;margin-top:.5em}
 
   /* ---------- Pie ---------- */
   .lema{
-    margin-top:6mm;
+    margin-top:3mm;
     font-family:var(--serif);
     font-style:italic;
     font-size:5.4mm;
     line-height:1.4;
     color:var(--tinta);
   }
+  .lema .en{font-size:.62em;margin-top:.45em}
+
   .firma{
-    margin-top:5mm;
+    margin-top:3.5mm;
     font-size:2.9mm;
     letter-spacing:1.4mm;
     text-transform:uppercase;
     color:rgba(36,59,46,.6);
     padding-left:1.4mm;
   }
+  .firma .en{font-size:.88em;letter-spacing:1.1mm;margin-top:.4em}
 
   /* ---------- Impresión ---------- */
   @page{ size:A4 portrait; margin:0 }
@@ -218,6 +233,7 @@
   @media print{
     body{background:none;padding:0;display:block}
     .hoja{box-shadow:none;width:210mm;height:297mm;margin:0}
+    .en{opacity:.75}
   }
 
   /* Vista en pantallas pequeñas: encoger la hoja para poder verla */
@@ -239,12 +255,20 @@
 
     <div class="adorno">❄ ✦ ❄</div>
     <p class="colegio">Liceo Hispano</p>
-    <h1>Mercadillo<br>Solidario</h1>
-    <p class="subtitulo">Decoración de Navidad</p>
+
+    <h1>Mercadillo<br>Solidario
+      <span class="en" lang="en">Charity Christmas Market</span>
+    </h1>
+
+    <p class="subtitulo">Decoración de Navidad
+      <span class="en" lang="en">Christmas decorations</span>
+    </p>
 
     <div class="regla"></div>
 
-    <p class="llamada">Escanea y mira <span>los precios</span></p>
+    <p class="llamada">Escanea y mira <span class="destacado">los precios</span>
+      <span class="en" lang="en">Scan the code to see the prices</span>
+    </p>
 
     <div class="marco-qr">
       <svg viewBox="0 0 41 41" shape-rendering="crispEdges" version="1.1" xmlns="http://www.w3.org/2000/svg">
@@ -1111,18 +1135,30 @@
 
     <p class="url">sambeaideas.github.io/mercadillo-navidad</p>
 
-    <div class="precios">
-      <p class="rotulo">Desde un euro</p>
+    <div class="vendemos">
+      <p class="rotulo">Qué vendemos
+        <span class="en" lang="en">What we sell</span>
+      </p>
       <ul>
-        <li><span class="que">Adornos<br>de árbol</span><span class="cuanto">1,00 €</span></li>
-        <li><span class="que">Posavasos</span><span class="cuanto">1,50 €</span></li>
-        <li><span class="que">Árboles</span><span class="cuanto">3,00 €</span></li>
+        <li>Adornos<br>de árbol
+          <span class="en" lang="en">Tree ornaments</span>
+        </li>
+        <li>Posavasos
+          <span class="en" lang="en">Coasters</span>
+        </li>
+        <li>Árboles
+          <span class="en" lang="en">Little trees</span>
+        </li>
       </ul>
     </div>
 
-    <p class="lema">Todo hecho a mano por 3º de ESO.<br>No hay dos piezas iguales.</p>
+    <p class="lema">Todo hecho a mano por 3º de ESO.<br>No hay dos piezas iguales.
+      <span class="en" lang="en">All handmade by our Year 9 class. No two pieces are the same.</span>
+    </p>
 
-    <p class="firma">Web creada por Lucas Sanchis Fernández</p>
+    <p class="firma">Web creada por Lucas Sanchis Fernández
+      <span class="en" lang="en">Website created by Lucas Sanchis Fernández</span>
+    </p>
 
   </div>
 </div>
