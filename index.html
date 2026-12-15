@@ -4,15 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f2a1d">
-<meta name="description" content="Mercadillo solidario de Navidad de 3º ESO del Liceo Hispano. Adornos de árbol, posavasos y arbolitos hechos a mano.">
+<meta name="description" content="Mercadillo solidario de Navidad de 3º ESO del Liceo Hispano. Adornos de árbol, posavasos y arbolitos hechos a mano. Charity Christmas market, prices in Spanish and English.">
 <title>Mercadillo Solidario de Navidad · 3º ESO</title>
 
 <style>
   /* ================================================================
      Carta del mercadillo · archivo único, sin descargas externas.
      Funciona sin conexión y en cualquier móvil.
-     ---------------------------------------------------------------
+     ----------------------------------------------------------------
      PARA CAMBIAR PRECIOS: busca los bloques <article class="producto">
+     LA TRADUCCIÓN AL INGLÉS va en los <span class="en"> ... </span>
      ================================================================ */
 
   :root{
@@ -56,6 +57,25 @@
                    max(1.1rem, env(safe-area-inset-right));
   }
 
+  /* ================================================================
+     TRADUCCIÓN AL INGLÉS
+     Hereda el color de su texto en español y se atenúa, para que
+     quede claro cuál es el principal y cuál la traducción.
+     ================================================================ */
+  .en{
+    display:block;
+    font-family:var(--sans);
+    font-style:italic;
+    font-weight:400;
+    font-size:.72em;
+    line-height:1.35;
+    letter-spacing:normal;
+    text-transform:none;
+    color:inherit;
+    opacity:.62;
+    margin-top:.25em;
+  }
+
   /* ---------------- Cabecera ---------------- */
   header{
     text-align:center;
@@ -94,14 +114,17 @@
     font-size:clamp(1.95rem, 8.5vw, 2.7rem);
     line-height:1.08;
   }
+  h1 .en{font-size:.33em;margin-top:.45em}
+
   h1 .sub{
     display:block;
     font-style:italic;
     font-weight:400;
     font-size:.5em;
     color:var(--oro);
-    margin-top:.45rem;
+    margin-top:.55rem;
   }
+  h1 .sub .en{font-size:.6em;font-style:italic;margin-top:.2em}
 
   .clase{
     display:inline-block;
@@ -112,8 +135,9 @@
     font-weight:700;
     letter-spacing:.18em;
     text-transform:uppercase;
-    padding:.42rem .85rem;
+    padding:.42rem .85rem .5rem;
   }
+  .clase .en{font-size:.85em;opacity:.72;margin-top:.1em}
 
   /* ---------------- Reclamo principal ---------------- */
   .reclamo{
@@ -127,13 +151,16 @@
     line-height:1.4;
     color:var(--crema-suave);
   }
+  .reclamo p > .en{font-size:.6em;margin-top:.5em}
+
   .reclamo .remate{
     display:block;
     font-style:normal;
     font-size:.78em;
     color:var(--oro);
-    margin-top:.7rem;
+    margin-top:.9rem;
   }
+  .reclamo .remate .en{font-size:.82em;margin-top:.15em}
 
   /* ---------------- Argumentos de venta ---------------- */
   .argumentos{
@@ -151,14 +178,17 @@
     font-size:1.12rem;
     font-weight:700;
     color:var(--oro);
-    margin-bottom:.3rem;
+    margin-bottom:.45rem;
     line-height:1.25;
   }
+  .argumento h3 .en{font-size:.66em;margin-top:.1em}
+
   .argumento p{
     font-size:.88rem;
     line-height:1.55;
     color:var(--tenue);
   }
+  .argumento p .en{font-size:.9em;margin-top:.35em}
 
   /* ---------------- Separador de sección ---------------- */
   .separador{
@@ -180,7 +210,9 @@
     text-transform:uppercase;
     color:var(--oro);
     white-space:nowrap;
+    text-align:center;
   }
+  .separador .en{font-size:.92em;margin-top:.2em;letter-spacing:.2em}
 
   /* ---------------- Productos ---------------- */
   .producto{
@@ -202,6 +234,7 @@
     font-weight:700;
     line-height:1.2;
   }
+  .producto h2 .en{font-size:.55em;margin-top:.15em}
 
   .precio{
     font-family:var(--serif);
@@ -218,15 +251,17 @@
     line-height:1.6;
     color:var(--crema-suave);
   }
+  .producto .texto .en{font-size:.88em;margin-top:.3em}
 
   .gancho{
     display:block;
-    margin-top:.6rem;
+    margin-top:.65rem;
     font-size:.83rem;
     color:var(--oro);
     font-weight:600;
     letter-spacing:.02em;
   }
+  .gancho .en{font-size:.92em;font-weight:400;margin-top:.1em}
 
   /* ---------------- Cierre ---------------- */
   .cierre{
@@ -243,9 +278,11 @@
     line-height:1.45;
     color:var(--crema-suave);
   }
+  .cierre p > .en{font-size:.74em;margin-top:.35em}
+
   .cierre .envoltorio{
     display:block;
-    margin-top:.8rem;
+    margin-top:.95rem;
     font-family:var(--sans);
     font-style:normal;
     font-size:.8rem;
@@ -254,6 +291,7 @@
     color:var(--oro);
     font-weight:700;
   }
+  .cierre .envoltorio .en{font-size:.9em;font-weight:400;margin-top:.15em;letter-spacing:.1em}
 
   /* ---------------- Pie ---------------- */
   footer{
@@ -269,6 +307,7 @@
     color:rgba(246,239,226,.5);
     line-height:1.8;
   }
+  .firma .en{font-size:.92em;margin-top:0;letter-spacing:.16em}
 
   /* ---------------- Pantallas grandes ---------------- */
   @media (min-width:600px){
@@ -294,6 +333,7 @@
     .reclamo .remate,.cierre .envoltorio{color:#8a6d12}
     .reclamo p,.producto .texto,.cierre p{color:#222}
     .argumento p,.firma{color:#444}
+    .en{opacity:.75}
     .producto{page-break-inside:avoid}
   }
 </style>
@@ -306,75 +346,122 @@
     <div class="adorno">❄ ✦ ❄</div>
     <p class="colegio">Liceo Hispano</p>
     <h1>Mercadillo Solidario
-      <span class="sub">Decoración de Navidad</span>
+      <span class="en" lang="en">Charity Christmas Market</span>
+      <span class="sub">Decoración de Navidad
+        <span class="en" lang="en">Christmas decorations</span>
+      </span>
     </h1>
-    <span class="clase">Hecho por 3º de ESO</span>
+    <span class="clase">Hecho por 3º de ESO
+      <span class="en" lang="en">Made by our Year 9 class</span>
+    </span>
   </header>
 
   <!-- ============ RECLAMO ============ -->
   <div class="reclamo">
     <p>Este año tu casa huele a Navidad gracias&nbsp;a&nbsp;una clase entera.
-      <span class="remate">Tres cosas. Hechas a mano. Desde 1&nbsp;€.</span>
+      <span class="en" lang="en">This year your home smells of Christmas thanks to a whole class.</span>
+      <span class="remate">Tres cosas. Hechas a mano. Desde 1&nbsp;€.
+        <span class="en" lang="en">Three things. Handmade. From €1.</span>
+      </span>
     </p>
   </div>
 
   <!-- ============ ARGUMENTOS ============ -->
   <div class="argumentos">
     <div class="argumento">
-      <h3>Hecho en clase</h3>
-      <p>Cortado, cosido y pintado por nosotros entre examen y examen. Aquí no hay fábrica que valga.</p>
+      <h3>Hecho en clase
+        <span class="en" lang="en">Made in class</span>
+      </h3>
+      <p>Cortado, cosido y pintado por nosotros entre examen y examen. Aquí no hay fábrica que valga.
+        <span class="en" lang="en">Cut, sewn and painted by us between exams. No factory involved.</span>
+      </p>
     </div>
 
     <div class="argumento">
-      <h3>No hay dos iguales</h3>
-      <p>Al estar hechos a mano, cada pieza tiene su pequeña imperfección. Justo eso es lo que la hace tuya.</p>
+      <h3>No hay dos iguales
+        <span class="en" lang="en">No two are the same</span>
+      </h3>
+      <p>Al estar hechos a mano, cada pieza tiene su pequeña imperfección. Justo eso es lo que la hace tuya.
+        <span class="en" lang="en">Being handmade, every piece has its own small flaw. That is exactly what makes it yours.</span>
+      </p>
     </div>
 
     <div class="argumento">
-      <h3>Todo va a la causa</h3>
-      <p>Lo que pagas cubre el material y poco más. El resto se queda donde tiene que quedarse.</p>
+      <h3>Todo va a la causa
+        <span class="en" lang="en">It all goes to the cause</span>
+      </h3>
+      <p>Lo que pagas cubre el material y poco más. El resto se queda donde tiene que quedarse.
+        <span class="en" lang="en">What you pay covers the materials and little else. The rest goes where it should.</span>
+      </p>
     </div>
   </div>
 
   <!-- ============ PRECIOS ============ -->
-  <div class="separador"><span>Nuestros precios</span></div>
+  <div class="separador">
+    <span>Nuestros precios
+      <span class="en" lang="en">Our prices</span>
+    </span>
+  </div>
 
   <article class="producto">
     <div class="fila">
-      <h2>Adornos de árbol</h2>
+      <h2>Adornos de árbol
+        <span class="en" lang="en">Tree ornaments</span>
+      </h2>
       <span class="precio">1,00 €</span>
     </div>
-    <p class="texto">Bolas, estrellas, copos de nieve y renos, en fieltro, madera y lana. Elige el que más te guste de la caja.</p>
-    <span class="gancho">A este precio no hace falta elegir solo uno.</span>
+    <p class="texto">Bolas, estrellas, copos de nieve y renos, en fieltro, madera y lana. Elige el que más te guste de la caja.
+      <span class="en" lang="en">Baubles, stars, snowflakes and reindeer, in felt, wood and wool. Pick your favourite from the box.</span>
+    </p>
+    <span class="gancho">A este precio no hace falta elegir solo uno.
+      <span class="en" lang="en">At this price you don't have to pick just one.</span>
+    </span>
   </article>
 
   <article class="producto">
     <div class="fila">
-      <h2>Posavasos</h2>
+      <h2>Posavasos
+        <span class="en" lang="en">Coasters</span>
+      </h2>
       <span class="precio">1,50 €</span>
     </div>
-    <p class="texto">De corcho y de fieltro, con motivos navideños. Aguantan el chocolate caliente, el café de la sobremesa y lo que caiga en Nochevieja.</p>
-    <span class="gancho">Quedan de muerte en una mesa puesta.</span>
+    <p class="texto">De corcho y de fieltro, con motivos navideños. Aguantan el chocolate caliente, el café de la sobremesa y lo que caiga en Nochevieja.
+      <span class="en" lang="en">Cork and felt, with Christmas designs. They stand up to hot chocolate, after-dinner coffee and whatever New Year's Eve brings.</span>
+    </p>
+    <span class="gancho">Quedan de muerte en una mesa puesta.
+      <span class="en" lang="en">They look terrific on a laid table.</span>
+    </span>
   </article>
 
   <article class="producto">
     <div class="fila">
-      <h2>Árboles</h2>
+      <h2>Árboles
+        <span class="en" lang="en">Little trees</span>
+      </h2>
       <span class="precio">3,00 €</span>
     </div>
-    <p class="texto">Arbolitos de madera y fieltro para la mesa, la estantería o la mesilla de noche. Ni se riegan, ni pierden las hojas, ni ocupan medio salón.</p>
-    <span class="gancho">Para quien no tiene sitio para uno grande.</span>
+    <p class="texto">Arbolitos de madera y fieltro para la mesa, la estantería o la mesilla de noche. Ni se riegan, ni pierden las hojas, ni ocupan medio salón.
+      <span class="en" lang="en">Small wood and felt trees for the table, the shelf or the bedside. No watering, no dropped needles, and they don't take up half the living room.</span>
+    </p>
+    <span class="gancho">Para quien no tiene sitio para uno grande.
+      <span class="en" lang="en">For anyone with no room for a big one.</span>
+    </span>
   </article>
 
   <!-- ============ CIERRE ============ -->
   <div class="cierre">
     <p>Si te llevas los tres, tu casa ya está lista para Nochebuena.
-      <span class="envoltorio">Te lo envolvemos aquí mismo, gratis</span>
+      <span class="en" lang="en">Take all three and your home is ready for Christmas Eve.</span>
+      <span class="envoltorio">Te lo envolvemos aquí mismo, gratis
+        <span class="en" lang="en">We gift-wrap it here, free</span>
+      </span>
     </p>
   </div>
 
   <footer>
-    <p class="firma">Web creada por Lucas Sanchis Fernández</p>
+    <p class="firma">Web creada por Lucas Sanchis Fernández
+      <span class="en" lang="en">Website created by Lucas Sanchis Fernández</span>
+    </p>
   </footer>
 
 </div>
