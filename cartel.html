@@ -193,18 +193,21 @@
     list-style:none;
     display:flex;
     justify-content:space-between;
-    align-items:flex-start;
-    gap:4mm;
+    align-items:stretch;
+    gap:2.6mm;
   }
   .vendemos li{
     flex:1;
+    display:flex;
+    flex-direction:column;
     font-family:var(--serif);
-    font-size:5.4mm;
+    font-size:4.3mm;
     font-weight:700;
     color:var(--verde);
     line-height:1.15;
+    hyphens:none;
   }
-  .vendemos li .en{font-size:.52em;margin-top:.5em}
+  .vendemos li .en{font-size:.56em;margin-top:auto;padding-top:.5em}
 
   /* ---------- Pie ---------- */
   .lema{
@@ -1143,8 +1146,14 @@
         <li>Adornos<br>de árbol
           <span class="en" lang="en">Tree ornaments</span>
         </li>
+        <li>Estrellas
+          <span class="en" lang="en">Stars</span>
+        </li>
         <li>Posavasos
           <span class="en" lang="en">Coasters</span>
+        </li>
+        <li>Servilleteros
+          <span class="en" lang="en">Napkin rings</span>
         </li>
         <li>Árboles
           <span class="en" lang="en">Little trees</span>
