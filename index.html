@@ -7,6 +7,21 @@
 <meta name="description" content="Mercadillo solidario de Navidad de 3º ESO del Liceo Hispano. Adornos de árbol, estrellas, posavasos, servilleteros y arbolitos hechos a mano. Charity Christmas market, prices in Spanish and English.">
 <title>Mercadillo Solidario de Navidad · 3º ESO</title>
 
+<script>
+/* Marca el documento ANTES de pintar nada, para que no se vea la carta
+   un instante antes de la intro. Si no hay JavaScript, no se marca nada
+   y la carta se ve entera y quieta, como siempre. */
+(function(){
+  var h = document.documentElement;
+  h.className += (h.className ? " " : "") + "js";
+  try{
+    var quieto = window.matchMedia
+      && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!quieto) h.className += " intro";
+  }catch(e){ /* navegador antiguo: sin intro, que no pasa nada */ }
+})();
+</script>
+
 <style>
   /* ================================================================
      Carta del mercadillo · archivo único, sin descargas externas.
@@ -325,6 +340,162 @@
     .precio{font-size:1.45rem}
   }
 
+  /* ================================================================
+     INTRO · EL REGALO QUE SE ABRE  (5 segundos)
+     ----------------------------------------------------------------
+     Solo se ve si el navegador tiene JavaScript: sin el, la carta
+     aparece entera y sin animaciones, con todos los precios a la vista.
+     Se puede saltar tocando la pantalla, con Esc o con el boton.
+     PARA QUITAR LA INTRO: en el primer bloque de codigo de la pagina,
+     arriba del todo, borra la linea que anade la clase "intro".
+     ================================================================ */
+  .regalo{display:none}
+
+  html.intro body{overflow:hidden}
+
+  html.intro .regalo{
+    display:flex;
+    position:fixed;
+    inset:0;
+    z-index:50;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:1.5rem;
+    padding:1.5rem;
+    background:#0f2a1d;
+    background-image:radial-gradient(circle at 50% 44%, rgba(212,175,55,.20), transparent 62%);
+    animation:regalo-se-va .95s 4.05s both;
+  }
+
+  .caja-svg{
+    width:min(56vw,230px);
+    height:auto;
+    overflow:visible;
+    animation:caja-entra .55s cubic-bezier(.2,.9,.3,1.3) both,
+              caja-tiembla .7s .75s 2;
+  }
+
+  /* transform-box:fill-box = que cada pieza gire sobre si misma */
+  .caja-svg #tapa{
+    transform-box:fill-box;
+    transform-origin:50% 90%;
+    animation:tapa-vuela 1s 2.1s cubic-bezier(.3,-.5,.5,1) both;
+  }
+  .caja-svg #cuerpo{
+    transform-box:fill-box;
+    transform-origin:50% 100%;
+    animation:cuerpo-se-abre .9s 3.35s ease-in both;
+  }
+  .caja-svg #luz{
+    transform-box:fill-box;
+    transform-origin:50% 100%;
+    mix-blend-mode:screen;
+    animation:luz-sale 1.7s 2.3s ease-out both;
+  }
+  .chispa{mix-blend-mode:screen}
+  .chispa{
+    transform-box:fill-box;
+    transform-origin:center;
+    animation:chispa-vuela 1.5s 2.5s ease-out both;
+  }
+
+  .regalo-texto{
+    font-family:var(--serif);
+    font-style:italic;
+    text-align:center;
+    font-size:clamp(1.05rem,4.6vw,1.3rem);
+    color:var(--crema-suave);
+    animation:texto-regalo 3.1s .9s both;
+  }
+  .regalo-texto .en{font-size:.62em;margin-top:.35em;color:var(--oro);opacity:.85}
+
+  .saltar{
+    position:absolute;
+    left:50%;
+    bottom:calc(1.4rem + env(safe-area-inset-bottom));
+    transform:translateX(-50%);
+    background:none;
+    border:1px solid rgba(212,175,55,.5);
+    color:var(--oro);
+    font-family:var(--sans);
+    font-size:.72rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    padding:.55rem 1.1rem;
+    cursor:pointer;
+  }
+  .saltar:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+
+  @keyframes regalo-se-va{
+    0%{opacity:1}
+    100%{opacity:0;visibility:hidden}
+  }
+  @keyframes caja-entra{
+    0%{opacity:0;transform:translateY(30px) scale(.6)}
+    100%{opacity:1;transform:none}
+  }
+  @keyframes caja-tiembla{
+    0%,100%{transform:translate(0,0) rotate(0deg)}
+    15%{transform:translate(-4px,0) rotate(-3deg)}
+    35%{transform:translate(4px,0) rotate(3deg)}
+    55%{transform:translate(-3px,0) rotate(-2deg)}
+    75%{transform:translate(3px,0) rotate(2deg)}
+  }
+  @keyframes tapa-vuela{
+    0%{transform:translateY(0) rotate(0deg);opacity:1}
+    18%{transform:translateY(-9px) rotate(-4deg);opacity:1}
+    100%{transform:translateY(-150px) rotate(-32deg);opacity:0}
+  }
+  @keyframes luz-sale{
+    0%{opacity:0;transform:scaleY(.15)}
+    35%{opacity:.9}
+    100%{opacity:0;transform:scaleY(1.3)}
+  }
+  @keyframes cuerpo-se-abre{
+    0%{opacity:1;transform:none}
+    100%{opacity:0;transform:translateY(24px) scale(.88)}
+  }
+  @keyframes chispa-vuela{
+    0%{opacity:0;transform:translate(0,0) scale(.2)}
+    25%{opacity:1}
+    100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1)}
+  }
+  @keyframes texto-regalo{
+    0%{opacity:0;transform:translateY(10px)}
+    18%{opacity:1;transform:none}
+    72%{opacity:1}
+    100%{opacity:0}
+  }
+
+  /* La carta sale de dentro del regalo */
+  html.intro .carta{animation:carta-sale 1s 4s both}
+  @keyframes carta-sale{
+    0%{opacity:0;transform:scale(.9)}
+    100%{opacity:1;transform:none}
+  }
+
+  /* ================================================================
+     APARECER AL BAJAR
+     Lo contrario de desvanecerse: cada bloque entra cuando llega.
+     ================================================================ */
+  html.js .reveal{
+    opacity:0;
+    transform:translateY(26px);
+    transition:opacity .8s cubic-bezier(.22,.61,.36,1),
+               transform .8s cubic-bezier(.22,.61,.36,1);
+  }
+  html.js .reveal.visible{opacity:1;transform:none}
+
+  /* ---------------- Si el movimiento molesta ---------------- */
+  @media (prefers-reduced-motion:reduce){
+    .regalo{display:none !important}
+    html.js .reveal{opacity:1 !important;transform:none !important;transition:none !important}
+    html.intro body{overflow:auto}
+    html.intro .carta,.caja-svg,.caja-svg #tapa,.caja-svg #cuerpo,
+    .caja-svg #luz,.chispa,.regalo-texto{animation:none !important}
+  }
+
   /* ---------------- Impresión ---------------- */
   @media print{
     body{background:#fff;color:#000;font-size:11pt}
@@ -335,14 +506,77 @@
     .argumento p,.firma{color:#444}
     .en{opacity:.75}
     .producto{page-break-inside:avoid}
+    .regalo{display:none !important}
+    html.js .reveal{opacity:1 !important;transform:none !important}
   }
 </style>
 </head>
 <body>
 
+<!-- ============================================================
+     EL REGALO · solo se ve al abrir la pagina, y dura 5 segundos
+     ============================================================ -->
+<div class="regalo" id="regalo" aria-hidden="true">
+
+  <svg class="caja-svg" viewBox="0 0 200 190" role="presentation" focusable="false">
+    <defs>
+      <linearGradient id="g-rojo" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#c2412f"/>
+        <stop offset="1" stop-color="#8d2a20"/>
+      </linearGradient>
+      <linearGradient id="g-oro" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f3dd92"/>
+        <stop offset=".5" stop-color="#d4af37"/>
+        <stop offset="1" stop-color="#a5811d"/>
+      </linearGradient>
+    </defs>
+
+    <!-- la luz que sale de dentro cuando se va la tapa -->
+    <g id="luz">
+      <polygon points="100,104 40,-6 160,-6" fill="url(#g-oro)" opacity=".75"/>
+      <polygon points="100,104 72,-6 128,-6" fill="#fff6dd" opacity=".9"/>
+      <ellipse cx="100" cy="104" rx="46" ry="16" fill="#fff6dd" opacity=".85"/>
+    </g>
+
+    <!-- la caja -->
+    <g id="cuerpo">
+      <rect x="44" y="104" width="112" height="74" rx="3" fill="url(#g-rojo)"/>
+      <rect x="92" y="104" width="16" height="74" fill="url(#g-oro)"/>
+      <rect x="44" y="104" width="112" height="5" fill="rgba(0,0,0,.22)"/>
+    </g>
+
+    <!-- la tapa, con su lazo -->
+    <g id="tapa">
+      <rect x="36" y="84" width="128" height="24" rx="3" fill="url(#g-rojo)"/>
+      <rect x="92" y="84" width="16" height="24" fill="url(#g-oro)"/>
+      <path d="M100 85 C 99 64, 68 55, 68 71 C 68 82, 88 85, 100 85 Z" fill="url(#g-oro)"/>
+      <path d="M100 85 C 101 64, 132 55, 132 71 C 132 82, 112 85, 100 85 Z" fill="url(#g-oro)"/>
+      <circle cx="100" cy="83" r="7.5" fill="url(#g-oro)"/>
+    </g>
+
+    <!-- chispas -->
+    <g id="chispas">
+      <circle class="chispa" style="--dx:-62px;--dy:-70px;animation-delay:2.50s" cx="92" cy="98" r="3.4" fill="#f0d98a"/>
+      <circle class="chispa" style="--dx:58px;--dy:-78px;animation-delay:2.58s" cx="108" cy="98" r="2.6" fill="#f6efe2"/>
+      <circle class="chispa" style="--dx:-34px;--dy:-96px;animation-delay:2.66s" cx="96" cy="98" r="2.2" fill="#f6efe2"/>
+      <circle class="chispa" style="--dx:30px;--dy:-104px;animation-delay:2.54s" cx="104" cy="98" r="3.0" fill="#f0d98a"/>
+      <circle class="chispa" style="--dx:-78px;--dy:-34px;animation-delay:2.70s" cx="86" cy="98" r="2.4" fill="#d4af37"/>
+      <circle class="chispa" style="--dx:74px;--dy:-40px;animation-delay:2.62s" cx="114" cy="98" r="2.8" fill="#d4af37"/>
+      <circle class="chispa" style="--dx:-8px;--dy:-118px;animation-delay:2.74s" cx="100" cy="98" r="2.0" fill="#f6efe2"/>
+      <circle class="chispa" style="--dx:46px;--dy:-58px;animation-delay:2.78s" cx="106" cy="98" r="2.2" fill="#f0d98a"/>
+    </g>
+  </svg>
+
+  <p class="regalo-texto">Un regalo de 3º de ESO
+    <span class="en" lang="en">A gift from our Year 9 class</span>
+  </p>
+
+  <button class="saltar" id="saltar" type="button">Saltar · Skip</button>
+</div>
+
 <div class="carta">
 
-  <header>
+  <header class="reveal">
     <div class="adorno">❄ ✦ ❄</div>
     <p class="colegio">Liceo Hispano</p>
     <h1>Mercadillo Solidario
@@ -357,7 +591,7 @@
   </header>
 
   <!-- ============ RECLAMO ============ -->
-  <div class="reclamo">
+  <div class="reclamo reveal">
     <p>Este año tu casa huele a Navidad gracias&nbsp;a&nbsp;una clase entera.
       <span class="en" lang="en">This year your home smells of Christmas thanks to a whole class.</span>
       <span class="remate">Cinco cosas. Hechas a mano. Desde 1&nbsp;€.
@@ -368,7 +602,7 @@
 
   <!-- ============ ARGUMENTOS ============ -->
   <div class="argumentos">
-    <div class="argumento">
+    <div class="argumento reveal">
       <h3>Hecho en clase
         <span class="en" lang="en">Made in class</span>
       </h3>
@@ -377,7 +611,7 @@
       </p>
     </div>
 
-    <div class="argumento">
+    <div class="argumento reveal">
       <h3>No hay dos iguales
         <span class="en" lang="en">No two are the same</span>
       </h3>
@@ -386,7 +620,7 @@
       </p>
     </div>
 
-    <div class="argumento">
+    <div class="argumento reveal">
       <h3>Todo va a la causa
         <span class="en" lang="en">It all goes to the cause</span>
       </h3>
@@ -397,13 +631,13 @@
   </div>
 
   <!-- ============ PRECIOS ============ -->
-  <div class="separador">
+  <div class="separador reveal">
     <span>Nuestros precios
       <span class="en" lang="en">Our prices</span>
     </span>
   </div>
 
-  <article class="producto">
+  <article class="producto reveal">
     <div class="fila">
       <h2>Adornos de árbol
         <span class="en" lang="en">Tree ornaments</span>
@@ -418,7 +652,7 @@
     </span>
   </article>
 
-  <article class="producto">
+  <article class="producto reveal">
     <div class="fila">
       <h2>Estrellas
         <span class="en" lang="en">Stars</span>
@@ -433,7 +667,7 @@
     </span>
   </article>
 
-  <article class="producto">
+  <article class="producto reveal">
     <div class="fila">
       <h2>Posavasos
         <span class="en" lang="en">Coasters</span>
@@ -448,7 +682,7 @@
     </span>
   </article>
 
-  <article class="producto">
+  <article class="producto reveal">
     <div class="fila">
       <h2>Servilleteros
         <span class="en" lang="en">Napkin rings</span>
@@ -463,7 +697,7 @@
     </span>
   </article>
 
-  <article class="producto">
+  <article class="producto reveal">
     <div class="fila">
       <h2>Árboles
         <span class="en" lang="en">Little trees</span>
@@ -479,7 +713,7 @@
   </article>
 
   <!-- ============ CIERRE ============ -->
-  <div class="cierre">
+  <div class="cierre reveal">
     <p>Si te llevas uno de cada, tu casa ya está lista para Nochebuena.
       <span class="en" lang="en">Take one of each and your home is ready for Christmas Eve.</span>
       <span class="envoltorio">Te lo envolvemos aquí mismo, gratis
@@ -488,13 +722,124 @@
     </p>
   </div>
 
-  <footer>
+  <footer class="reveal">
     <p class="firma">Web creada por Lucas Sanchis Fernández
       <span class="en" lang="en">Website created by Lucas Sanchis Fernández</span>
     </p>
   </footer>
 
 </div>
+
+<script>
+/* ==================================================================
+   1) La intro del regalo: dura 5 s y se puede saltar (tocando la
+      pantalla, con el boton, o con Esc / Intro / espacio).
+   2) Cada bloque aparece cuando lo alcanzas al bajar.
+   Con red de seguridad: si algo falla, se ve la carta entera.
+   ================================================================== */
+(function(){
+  var h = document.documentElement;
+  var bloques = [].slice.call(document.querySelectorAll(".reveal"));
+  var pendientes = bloques.slice();
+  var pedido = false;
+
+  function verTodo(){
+    for (var i = 0; i < bloques.length; i++) bloques[i].classList.add("visible");
+    pendientes.length = 0;
+  }
+
+  /* Repasa quien ya ha entrado en pantalla. Mira la posicion de cada
+     bloque en vez de esperar a verlo pasar, asi que tambien funciona
+     si llegas de un salto (tecla Fin, recargar a media pagina...) y
+     nada se queda invisible por el camino. */
+  function repasar(){
+    pedido = false;
+    var limite = window.innerHeight * 0.92;
+    for (var i = pendientes.length - 1; i >= 0; i--){
+      if (pendientes[i].getBoundingClientRect().top < limite){
+        pendientes[i].classList.add("visible");
+        pendientes.splice(i, 1);
+      }
+    }
+    if (!pendientes.length){
+      window.removeEventListener("scroll", alMover);
+      window.removeEventListener("resize", alMover);
+    }
+  }
+
+  function alMover(){
+    if (pedido) return;
+    pedido = true;
+    if (window.requestAnimationFrame) window.requestAnimationFrame(repasar);
+    else setTimeout(repasar, 60);
+  }
+
+  function empezarAparicion(){
+    /* Los de la primera pantalla entran en cascada, uno tras otro. */
+    var n = 0;
+    for (var i = 0; i < bloques.length; i++){
+      if (bloques[i].getBoundingClientRect().top < window.innerHeight){
+        bloques[i].style.transitionDelay = (n * 110) + "ms";
+        n++;
+      }
+    }
+    window.addEventListener("scroll", alMover, { passive: true });
+    window.addEventListener("resize", alMover);
+    repasar();
+    /* Pasada la cascada inicial, cada bloque entra sin espera. */
+    setTimeout(function(){
+      for (var j = 0; j < bloques.length; j++) bloques[j].style.transitionDelay = "";
+    }, 1600);
+  }
+
+  function cerrarIntro(){ h.classList.remove("intro"); }
+
+  /* Pase lo que pase, a los 8 s esto se ve. */
+  var rescate = setTimeout(function(){ cerrarIntro(); verTodo(); }, 8000);
+
+  try{
+    if (!h.classList.contains("intro")){      // sin intro: a aparecer y ya
+      clearTimeout(rescate);
+      empezarAparicion();
+      return;
+    }
+
+    var hecho = false, t1, t2;
+
+    function saltar(){
+      if (hecho) return;
+      hecho = true;
+      clearTimeout(rescate);
+      clearTimeout(t1);
+      clearTimeout(t2);
+      cerrarIntro();
+      empezarAparicion();
+    }
+
+    /* La carta empieza a aparecer mientras el regalo aun se esta yendo,
+       para que no se vea un hueco vacio entre las dos cosas. */
+    t1 = setTimeout(function(){ if (!hecho) empezarAparicion(); }, 4200);
+    t2 = setTimeout(function(){
+      if (hecho) return;
+      hecho = true;
+      clearTimeout(rescate);
+      cerrarIntro();
+    }, 5000);
+
+    var regalo = document.getElementById("regalo");
+    var boton = document.getElementById("saltar");
+    if (regalo) regalo.addEventListener("click", saltar);
+    if (boton) boton.addEventListener("click", function(e){ e.stopPropagation(); saltar(); });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" || e.key === "Enter" || e.key === " ") saltar();
+    });
+  }catch(e){
+    clearTimeout(rescate);
+    cerrarIntro();
+    verTodo();
+  }
+})();
+</script>
 
 </body>
 </html>
