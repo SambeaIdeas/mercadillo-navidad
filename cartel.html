@@ -144,8 +144,27 @@
     margin:4mm 0;
   }
 
+  /* ---------- El gancho, lo que se lee de lejos ---------- */
+  .gancho{
+    margin-top:4mm;
+    width:100%;
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:13.5mm;
+    line-height:1.04;
+    color:var(--rojo);
+    letter-spacing:-.25mm;
+  }
+  .gancho .en{
+    font-size:.29em;
+    font-weight:400;
+    color:var(--verde-claro);
+    margin-top:.6em;
+  }
+
   /* ---------- Llamada + QR ---------- */
   .llamada{
+    margin-top:5mm;
     font-size:4.6mm;
     letter-spacing:1.3mm;
     text-transform:uppercase;
@@ -165,14 +184,13 @@
   }
   .marco-qr svg{
     display:block;
-    /* Mas grande desde que no hay lista de productos: se escanea
-       de mas lejos y desde mas de un sitio a la vez. */
-    width:80mm;
-    height:80mm;
+    width:66mm;
+    height:66mm;
   }
 
   .url{
     margin-top:3.5mm;
+    margin-bottom:5mm;   /* aire antes de la raya del pie */
     font-family:var(--serif);
     font-size:3.8mm;
     color:var(--verde-claro);
@@ -184,7 +202,7 @@
     /* Sin lista de productos, es el lema quien empuja el pie hasta abajo */
     margin-top:auto;
     width:100%;
-    padding-top:6mm;
+    padding-top:5mm;
     border-top:.4mm solid rgba(36,59,46,.25);
     font-family:var(--serif);
     font-style:italic;
@@ -242,6 +260,10 @@
     </p>
 
     <div class="regla"></div>
+
+    <p class="gancho">¿Te falta<br>un regalo?
+      <span class="en" lang="en">Still missing a gift?</span>
+    </p>
 
     <p class="llamada">Escanea y mira <span class="destacado">los precios</span>
       <span class="en" lang="en">Scan the code to see the prices</span>
