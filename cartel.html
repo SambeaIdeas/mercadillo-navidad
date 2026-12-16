@@ -16,6 +16,10 @@
      ----------------------------------------------------------------
      SIN PRECIOS A PROPÓSITO: los precios están solo en la web, para
      que la gente tenga que escanear el QR.
+
+     TAMPOCO LLEVA LISTA DE PRODUCTOS, a propósito: así se pueden
+     añadir o quitar cosas en la web sin tener que rehacer el cartel
+     ni volver a imprimirlo. Lo que se vende se ve al escanear.
      ================================================================ */
 
   :root{
@@ -152,15 +156,19 @@
   .llamada .en{font-size:.68em;letter-spacing:.3mm;margin-top:.45em}
 
   .marco-qr{
-    margin-top:4mm;
+    /* "auto" aqui y en .lema reparte el hueco libre entre el QR y el
+       pie, en vez de dejarlo todo junto al final. */
+    margin-top:auto;
     padding:4mm;
     background:#fff;
     border:.8mm solid var(--verde);
   }
   .marco-qr svg{
     display:block;
-    width:63mm;
-    height:63mm;
+    /* Mas grande desde que no hay lista de productos: se escanea
+       de mas lejos y desde mas de un sitio a la vez. */
+    width:80mm;
+    height:80mm;
   }
 
   .url{
@@ -171,47 +179,13 @@
     word-break:break-all;
   }
 
-  /* ---------- Qué vendemos (sin precios, a propósito) ---------- */
-  .vendemos{
-    margin-top:auto;
-    width:100%;
-    border-top:.4mm solid rgba(36,59,46,.25);
-    border-bottom:.4mm solid rgba(36,59,46,.25);
-    padding:4mm 0 4.5mm;
-  }
-  .vendemos .rotulo{
-    font-size:3.2mm;
-    letter-spacing:2.2mm;
-    text-transform:uppercase;
-    color:var(--verde-claro);
-    padding-left:2.2mm;
-    margin-bottom:3.5mm;
-  }
-  .vendemos .rotulo .en{font-size:.82em;letter-spacing:1.6mm;margin-top:.4em}
-
-  .vendemos ul{
-    list-style:none;
-    display:flex;
-    justify-content:space-between;
-    align-items:stretch;
-    gap:2.6mm;
-  }
-  .vendemos li{
-    flex:1;
-    display:flex;
-    flex-direction:column;
-    font-family:var(--serif);
-    font-size:4.3mm;
-    font-weight:700;
-    color:var(--verde);
-    line-height:1.15;
-    hyphens:none;
-  }
-  .vendemos li .en{font-size:.56em;margin-top:auto;padding-top:.5em}
-
   /* ---------- Pie ---------- */
   .lema{
-    margin-top:3mm;
+    /* Sin lista de productos, es el lema quien empuja el pie hasta abajo */
+    margin-top:auto;
+    width:100%;
+    padding-top:6mm;
+    border-top:.4mm solid rgba(36,59,46,.25);
     font-family:var(--serif);
     font-style:italic;
     font-size:5.4mm;
@@ -1137,29 +1111,6 @@
     </div>
 
     <p class="url">sambeaideas.github.io/mercadillo-navidad</p>
-
-    <div class="vendemos">
-      <p class="rotulo">Qué vendemos
-        <span class="en" lang="en">What we sell</span>
-      </p>
-      <ul>
-        <li>Adornos<br>de árbol
-          <span class="en" lang="en">Tree ornaments</span>
-        </li>
-        <li>Estrellas
-          <span class="en" lang="en">Stars</span>
-        </li>
-        <li>Posavasos
-          <span class="en" lang="en">Coasters</span>
-        </li>
-        <li>Servilleteros
-          <span class="en" lang="en">Napkin rings</span>
-        </li>
-        <li>Árboles
-          <span class="en" lang="en">Little trees</span>
-        </li>
-      </ul>
-    </div>
 
     <p class="lema">Todo hecho a mano por 3º de ESO.<br>No hay dos piezas iguales.
       <span class="en" lang="en">All handmade by our Year 9 class. No two pieces are the same.</span>
